@@ -2,6 +2,8 @@
 
 The Holo-Projector currently cannot be crafted in survival, and must be given using `/give username ccdisplays:holo_projector`
 
+Please note: Functions are likely to change.
+
 ## Usage
 
 The Holo Projector is a peripheral, so you must wrap or find it in the usual way:
