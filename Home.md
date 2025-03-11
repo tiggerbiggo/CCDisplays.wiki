@@ -4,4 +4,4 @@ This wiki is a work in progress, feel free to request changes or point out areas
 
 CCDisplays currently adds one block, the Holo Projector
 
-The Holo Projector documentation can be found here: 
+The Holo Projector documentation can be found [Here](https://github.com/tiggerbiggo/CCDisplays/wiki/Holo-Projector)
