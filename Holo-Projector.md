@@ -1,6 +1,6 @@
 # Holo Projector
 
-The Holo-Projector currently cannot be crafted in survival, and must be given using `/give name "ccdisplays:holo_projector"`
+The Holo-Projector currently cannot be crafted in survival, and must be given using `/give username ccdisplays:holo_projector`
 
 ## Usage
 
