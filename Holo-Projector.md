@@ -150,4 +150,9 @@ The Holo Projector is a peripheral, so you must wrap or find it in the usual way
         "HEAD_ROTATION"     -- Rotates based on the player's combined look direction
         "HEAD_ROTX"         -- Rotates based on the players X look direction
         "HEAD_ROTY"         -- Rotates based on the players Y look direction
-        
+
+### clear
+
+    Description: Clears all elements, offsets and player bindings from the projector.
+    Returns: Nothing
+    Arguments: None
