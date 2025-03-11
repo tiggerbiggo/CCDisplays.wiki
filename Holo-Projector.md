@@ -11,6 +11,56 @@ The Holo Projector is a peripheral, so you must wrap or find it in the usual way
 
 ## Functions
 
+### addPrimitive
+
+    Description: Adds a new primitive shape to the projector
+    
+    Returns: table, consists of below keys, represents the values of a primitive
+        x , y , z   -- Position
+        rx, ry, rz  -- Rotation
+        sx, sy, sz  -- Scale
+        r, g, b, a  -- Color (0-255 integer)
+
+    Arguments:
+
+    string primitiveType - The type of the primitive to create. Must be one of the following values:
+        "CUBE"      -- A cube
+        "SPHERE"    -- A Sphere
+        "CYLINDER   -- A Cylinder
+
+    table params - A table with any number of the below keys;
+        x , y , z   -- Position (number)
+        rx, ry, rz  -- Rotation (number)
+        sx, sy, sz  -- Scale (number)
+        r, g, b, a  -- Color (0-255 number)
+        offsetName  -- Name of an offset to bind this primitive to (string)
+
+### replacePrimitive
+
+    Description: Replaces an existing primitive shape. The intent is to use this function with a table supplied by addPrimitive
+    If you want to create a custom table to send each time, you must include an id key in the params table which matches a valid primitive id.
+    
+    Returns: table, consists of below keys, represents the values of a primitive
+        x , y , z   -- Position
+        rx, ry, rz  -- Rotation
+        sx, sy, sz  -- Scale
+        r, g, b, a  -- Color (0-255 integer)
+
+    Arguments:
+
+    string primitiveType - The type of the primitive to create. Must be one of the following values:
+        "CUBE"      -- A cube
+        "SPHERE"    -- A Sphere
+        "CYLINDER   -- A Cylinder
+
+    table params - A table with any number of the below keys (id is mandatory);
+        id          -- ID of the primitive to update
+        x , y , z   -- Position (number)
+        rx, ry, rz  -- Rotation (number)
+        sx, sy, sz  -- Scale (number)
+        r, g, b, a  -- Color (0-255 number)
+        offsetName  -- Name of an offset to bind this primitive to
+
 ### addText
 
     Description: Adds a new text element to the projector
@@ -69,11 +119,19 @@ The Holo Projector is a peripheral, so you must wrap or find it in the usual way
     
 ### setPlayerBinding
 
-    Description: Adds a player binding modifier to an offset, allowing it to track a player's position or rotation
+    Description: Adds a player binding modifier to an offset, allowing it to track a player's position or rotation.
+    Multiple bindings can be made for a single offset, and they are applied in order.
     
     Returns: boolean, whether or not the binding was applied
 
     Arguments:
     
     String offsetName - The name of the offset to add a modifier to
-    String playerName - 
+    String playerName - The username of the player to bind to
+    String modifierType - The type of the modifier to apply. Must be one of the following values:
+        "PLAYER_POSITION" - Maps to the player's position (Their feet)
+        "HEAD_RELATIVE" - Moves upwards by the player's eye height (Changes when crouching)
+        "HEAD_ROTATION" - Rotates based on the player's facing direction
+        "HEAD_ROTX" - Rotates based on the players X look direction
+        "HEAD_ROTY" - Rotates based on the players Y look direction
+        
