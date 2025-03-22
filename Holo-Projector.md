@@ -18,26 +18,27 @@ The Holo Projector is a peripheral, so you must wrap or find it in the usual way
     Description: Adds a new primitive shape to the projector
     
     Returns: table, consists of below keys, represents the values of a primitive
-        x , y , z   -- Position
-        rx, ry, rz  -- Rotation
-        sx, sy, sz  -- Scale
-        r, g, b, a  -- Color (0-255 integer)
+        id            -- The unique ID of this primitive (integer)
+        primitiveType -- Type of primitive (string)
+        x , y , z     -- Position (float)
+        rx, ry, rz    -- Rotation (float)
+        sx, sy, sz    -- Scale (float)
+        r, g, b, a    -- Color (0-255 integer)
 
     Arguments:
 
-    type - name - description
+    params - A table representing the parameters for a new primitive;
+        Mandatory Keys:
+        primitiveType -- Type of primitive (string)
 
-    string - primitiveType - The type of the primitive to create. Must be one of the following values:
-        "CUBE"      -- A cube
-        "SPHERE"    -- A Sphere
-        "CYLINDER   -- A Cylinder
-
-    table - params - A table with any number of the below keys;
-        x , y , z   -- Position (number)
-        rx, ry, rz  -- Rotation (number)
-        sx, sy, sz  -- Scale (number)
-        r, g, b, a  -- Color (0-255 number)
-        offsetName  -- Name of an offset to bind this primitive to (string)
+        primitiveType must be one of the values retrieved from `getPrimitiveTypes()`
+        
+        Optional Keys:
+        x , y , z     -- Position (number), Defaults to 0
+        rx, ry, rz    -- Rotation (number), Defaults to 0
+        sx, sy, sz    -- Scale (number), Defaults to 1
+        r, g, b, a    -- Color (0-255 number), Defaults to black (255 alpha, 0 rgb)
+        offsetName    -- Name of an offset to bind this primitive to (string)
 
 ### replacePrimitive
 
@@ -47,78 +48,99 @@ The Holo Projector is a peripheral, so you must wrap or find it in the usual way
     you must include an id key in the params table.
     
     Returns: table, consists of below keys, represents the values of a primitive
-        x , y , z   -- Position
-        rx, ry, rz  -- Rotation
-        sx, sy, sz  -- Scale
-        r, g, b, a  -- Color (0-255 integer)
+        id            -- The unique ID of this primitive (integer)
+        primitiveType -- Type of primitive (string)
+        x , y , z     -- Position (float)
+        rx, ry, rz    -- Rotation (float)
+        sx, sy, sz    -- Scale (float)
+        r, g, b, a    -- Color (0-255 integer)
 
     Arguments:
+    
+    params - A table representing the parameters for an existing primitive;
+        Mandatory Keys:
+        primitiveType -- Type of primitive (string)
+        id            -- The unique ID of this primitive
 
-    Type - Name(s) - Description
-
-    string - primitiveType - The type of the primitive to create. Must be one of the following values:
-        "CUBE"      -- A cube
-        "SPHERE"    -- A Sphere
-        "CYLINDER   -- A Cylinder
-
-    table - params - A table with any number of the below keys (id is mandatory);
-        id          -- ID of the primitive to update
-        x , y , z   -- Position (number)
-        rx, ry, rz  -- Rotation (number)
-        sx, sy, sz  -- Scale (number)
-        r, g, b, a  -- Color (0-255 number)
-        offsetName  -- Name of an offset to bind this primitive to
+        primitiveType must be one of the values retrieved from `getPrimitiveTypes()`
+        
+        Optional Keys:
+        x , y , z     -- Position (number), Defaults to 0
+        rx, ry, rz    -- Rotation (number), Defaults to 0
+        sx, sy, sz    -- Scale (number), Defaults to 1
+        r, g, b, a    -- Color (0-255 number), Defaults to black (255 alpha, 0 rgb)
+        offsetName    -- Name of an offset to bind this primitive to (string)
 
 ### addText
 
     Description: Adds a new text element to the projector
     
-    Returns: integer, Id of the given text added
+    Returns: A table representing the parameters for the newly added text element;
+        id            -- The unique ID of this text element
+        text          -- Text that will be displayed
+        x , y , z     -- Position (number), Defaults to 0
+        rx, ry, rz    -- Rotation (number), Defaults to 0
+        sx, sy, sz    -- Scale (number), Defaults to 1
+        r, g, b, a    -- Color (0-255 number), Defaults to black (255 alpha, 0 rgb)
+        offsetName    -- Name of an offset to bind this primitive to (string)
 
     Arguments:
 
-    Type   - Name(s)  - Description
-
-    String - text     - The text to display
-    float  - x, y, z  - The position to display the text relative to the centre of the projector block
-    float  - rotation - The y rotation of the text
-    float  - scale    - The scale of the text
-    int    - color    - 32 bit RGBA color value
+    params - A table representing the parameters for a new text element;
+        Mandatory Keys:
+        text -- Text to display, cannot be nil, can be empty ""
+        
+        Optional Keys:
+        x , y , z     -- Position (number), Defaults to 0
+        rx, ry, rz    -- Rotation (number), Defaults to 0
+        sx, sy, sz    -- Scale (number), Defaults to 1
+        r, g, b, a    -- Color (0-255 number), Defaults to black (255 alpha, 0 rgb)
+        offsetName    -- Name of an offset to bind this primitive to (string)
 
 ### replaceText
 
     Description: Replaces a text element with a given ID
     
-    Returns: boolean, whether or not the text was replaced
+    Returns: A table representing the parameters for the updated text element;
+        id            -- The unique ID of this text element
+        text          -- Text that will be displayed
+        x , y , z     -- Position (number), Defaults to 0
+        rx, ry, rz    -- Rotation (number), Defaults to 0
+        sx, sy, sz    -- Scale (number), Defaults to 1
+        r, g, b, a    -- Color (0-255 number), Defaults to black (255 alpha, 0 rgb)
+        offsetName    -- Name of an offset to bind this primitive to (string)
 
     Arguments:
 
-    Type   - Name(s)  - Description
-
-    int    - id       - The ID of the text to replace
-    String - text     - The text to display
-    float  - x, y, z  - The position to display the text relative to the centre of the projector block
-    float  - rotation - The y rotation of the text
-    float  - scale    - The scale of the text
-    int    - color    - 32 bit RGBA color value
+    params - A table representing the parameters for the text element we should update;
+        Mandatory Keys:
+        text -- Text to display, cannot be nil, can be empty ""
+        id            -- The unique ID of this text element
+        
+        Optional Keys:
+        x , y , z     -- Position (number), Defaults to 0
+        rx, ry, rz    -- Rotation (number), Defaults to 0
+        sx, sy, sz    -- Scale (number), Defaults to 1
+        r, g, b, a    -- Color (0-255 number), Defaults to black (255 alpha, 0 rgb)
+        offsetName    -- Name of an offset to bind this primitive to (string)
 
 ### setOffset
 
     Description: Set or updates an offset, allowing elements to be grouped together
     
-    Returns: boolean, whether or not the offset was added
+    Returns: boolean, whether or not the offset was set (KNOWN BUG: Returns false when failing, and nil when succeeding, should return true)
+             string, the reason the offset was not set, nil if success
 
     Arguments:
 
-    Type   - Name(s)    - Description
-
-    String - offsetName - The name of the offset to add or replace
-    float  - x, y, z    - X, Y and Z position of the offset
-    float  - rx, ry, rz - X, Y and Z rotation of the offset
-    float  - sz, sy, sz - X, Y and Z scale of the offset
-    
-    Notes:
-    This function will soon change to act similarly to addPrimitive, passing and returning a table.
+    params - A table representing the parameters for the offset we should update;
+        Mandatory Keys:
+        offsetName    -- Name of this offset (string), cannot be nil, can be empty ""
+        
+        Optional Keys:
+        x , y , z     -- Position (number), Defaults to 0
+        rx, ry, rz    -- Rotation (number), Defaults to 0
+        sx, sy, sz    -- Scale (number), Defaults to 1
 
 ### setTextOffset
 
@@ -155,4 +177,10 @@ The Holo Projector is a peripheral, so you must wrap or find it in the usual way
 
     Description: Clears all elements, offsets and player bindings from the projector.
     Returns: Nothing
+    Arguments: None
+
+### getPrimitiveTypes
+
+    Description: Returns a list of primitive types which can be used
+    Returns: table (List of strings)
     Arguments: None
