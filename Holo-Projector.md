@@ -141,19 +141,6 @@ The Holo Projector is a peripheral, so you must wrap or find it in the usual way
         x , y , z     -- Position (number), Defaults to 0
         rx, ry, rz    -- Rotation (number), Defaults to 0
         sx, sy, sz    -- Scale (number), Defaults to 1
-
-### setTextOffset
-
-    Description: Applies an offset to an existing text element
-    
-    Returns: boolean, whether or not the offset was applied
-
-    Arguments:
-    
-    Type   - Name(s)    - Description
-
-    int    - id         - The text id to apply the offset to
-    String - offsetName - The name of the offset to apply to the text
     
 ### setPlayerBinding
 
